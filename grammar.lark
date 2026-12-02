@@ -1,0 +1,24 @@
+
+start: statement (";" statement)* ";"?
+
+?statement: NAME "=" expr          -> assign
+          | "convert" expr "to" UNIT -> convert
+
+?expr: expr "+" term -> add
+     | expr "-" term -> subtract
+     | term
+
+?term: term "*" atom -> multiply
+     | term "/" atom -> divide
+     | atom
+
+?atom: NUMBER UNIT -> quantity
+     | NAME        -> variable
+     | "(" expr ")"
+
+UNIT: /[a-zA-Z]+(?:\^[0-9]+)?(?:\/[a-zA-Z]+(?:\^[0-9]+)?)?/
+
+%import common.CNAME -> NAME
+%import common.SIGNED_NUMBER -> NUMBER
+%import common.WS
+%ignore WS
