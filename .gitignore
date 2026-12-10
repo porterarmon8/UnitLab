@@ -2,3 +2,7 @@
 __pycache__/
 .pytest_cache/
 .env
+.unitlab-cache/
+evaluation/
+*.pyc
+.DS_Store

@@ -54,10 +54,11 @@ class SemanticAnalyzer:
 
         raise ValueError("INVALID_EXPRESSION")
 
-    def analyze(self, program):
+    def analyze(self, program, expected_unit=None):
 
         self.symbol_table.clear()
 
+        conversions = []
         for statement in program.statements:
 
             if isinstance(statement, Assignment):
@@ -76,10 +77,19 @@ class SemanticAnalyzer:
                     statement.target_unit
                 )[1]
 
+                conversions.append(expected)
                 if actual != expected:
                     raise ValueError(
                         "INVALID_CONVERSION: "
                         f"Expected {expected}, got {actual}"
                     )
+
+        if expected_unit is not None:
+            expected = get_unit(expected_unit)[1]
+            if conversions != [expected]:
+                raise ValueError(
+                    f"OUTPUT_DIMENSION: Expected one conversion of dimension {expected}, "
+                    f"got {conversions}"
+                )
 
         return self.symbol_table
