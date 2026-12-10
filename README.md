@@ -70,4 +70,4 @@ The client uses temperature 0 and caches model responses and usage metadata in `
 - **Repair convergence** counts first verifier acceptance at each retry among cases that entered repair. Convergence can include a dimensionally valid wrong answer, so compare with task accuracy.
 - **Token metrics** include separate prompt, candidate, thinking, and total counts with metadata coverage.
 
-A completed cloud run writes `runs.jsonl`, `summary.json`, and `metrics.csv` in its output directory. An interrupted run retains completed rows and can reuse cached responses on restart. The offline check exercises the 40 fixed reference programs. Cloud results are pending a credentialed run. See [AI_CONTRIBUTIONS.md](AI_CONTRIBUTIONS.md) for the disclosure.
+A completed cloud run writes `runs.jsonl`, `summary.json`, and `metrics.csv` in its output directory. An interrupted run retains completed rows and can reuse cached responses on restart. The offline check exercises the 40 fixed reference programs. Cloud results are pending a credentialed run. See [AI_CONTRIBUTIONS.md](AI_CONTRIBUTIONS.md) for the December 1 and December 9 contribution split and the AI-tool disclosure.
