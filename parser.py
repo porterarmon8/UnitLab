@@ -1,6 +1,8 @@
 
 from pathlib import Path
 from lark import Lark, Transformer
+from lark.exceptions import VisitError
+from pydantic import ValidationError
 
 from ast_models import (
     Quantity,
@@ -68,6 +70,11 @@ class ASTTransformer(Transformer):
 
 def parse_program(source):
     tree = parser.parse(source)
-    ast = ASTTransformer().transform(tree)
+    try:
+        ast = ASTTransformer().transform(tree)
+    except VisitError as error:
+        if isinstance(error.orig_exc, ValidationError):
+            raise error.orig_exc from error
+        raise
 
     return tree, ast

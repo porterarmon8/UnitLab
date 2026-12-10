@@ -1,43 +1,47 @@
 
 from __future__ import annotations
-from typing import Literal, Union
-from pydantic import BaseModel
+from typing import Annotated, Literal, Union
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 
-class Quantity(BaseModel):
+class ASTNode(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class Quantity(ASTNode):
     kind: Literal["quantity"] = "quantity"
-    value: float
+    value: FiniteFloat
     unit: str
 
 
-class Variable(BaseModel):
+class Variable(ASTNode):
     kind: Literal["variable"] = "variable"
     name: str
 
 
-class BinaryOperation(BaseModel):
+class BinaryOperation(ASTNode):
     kind: Literal["binary"] = "binary"
     operator: Literal["+", "-", "*", "/"]
     left: Expression
     right: Expression
 
 
-Expression = Union[Quantity, Variable, BinaryOperation]
+Expression = Annotated[Union[Quantity, Variable, BinaryOperation], Field(discriminator="kind")]
 
 BinaryOperation.model_rebuild()
 
 
-class Assignment(BaseModel):
+class Assignment(ASTNode):
     kind: Literal["assignment"] = "assignment"
     name: str
     expression: Expression
 
 
-class Conversion(BaseModel):
+class Conversion(ASTNode):
     kind: Literal["conversion"] = "conversion"
     expression: Expression
     target_unit: str
 
 
-class Program(BaseModel):
-    statements: list[Union[Assignment, Conversion]]
+class Program(ASTNode):
+    statements: list[Annotated[Union[Assignment, Conversion], Field(discriminator="kind")]] = Field(min_length=1)

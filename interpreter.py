@@ -1,3 +1,5 @@
+import math
+
 
 from ast_models import (
     Quantity,
@@ -17,6 +19,12 @@ class Interpreter:
         self.variables = {}
 
     def evaluate(self, node):
+        value = self._evaluate(node)
+        if not math.isfinite(value):
+            raise ValueError("NONFINITE_RESULT")
+        return value
+
+    def _evaluate(self, node):
 
         if isinstance(node, Quantity):
             factor, dimension = get_unit(node.unit)
@@ -47,10 +55,13 @@ class Interpreter:
 
         raise ValueError("INVALID_EXPRESSION")
 
-    def execute(self, program):
+    def execute(self, program, expected_unit=None):
+        return [f"{value:.6g} {unit}" for value, unit in self.execute_values(program, expected_unit)]
+
+    def execute_values(self, program, expected_unit=None):
 
         # Verify the entire program before execution.
-        SemanticAnalyzer().analyze(program)
+        SemanticAnalyzer().analyze(program, expected_unit)
 
         self.variables.clear()
         results = []
@@ -73,9 +84,9 @@ class Interpreter:
                     statement.target_unit
                 )
 
-                results.append(
-                    f"{value / factor:.6g} "
-                    f"{statement.target_unit}"
-                )
+                converted = value / factor
+                if not math.isfinite(converted):
+                    raise ValueError("NONFINITE_RESULT")
+                results.append((converted, statement.target_unit))
 
         return results

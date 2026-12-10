@@ -1,6 +1,7 @@
 
 import json
 from lark.exceptions import UnexpectedInput
+from pydantic import ValidationError
 
 from parser import parse_program
 from semantic_analyzer import SemanticAnalyzer
@@ -18,7 +19,7 @@ def run_program(source):
         print("=== ABSTRACT SYNTAX TREE ===")
         print(ast.model_dump_json(indent=2))
 
-    except UnexpectedInput as error:
+    except (UnexpectedInput, ValidationError) as error:
 
         print(json.dumps({
             "phase": "syntax",
@@ -70,7 +71,10 @@ def main():
 
     while True:
 
-        source = input("\nUnitLab> ")
+        try:
+            source = input("\nUnitLab> ")
+        except EOFError:
+            break
 
         if source.lower() == "exit":
             break

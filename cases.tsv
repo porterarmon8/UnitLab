@@ -1,0 +1,41 @@
+id	unit	expected	prompt	reference_dsl
+V01	m/s	22.2222222222	A car travels 120 km in 90 min. What is its average speed?	convert 120 km / 90 min to m/s
+V02	m	2010	A route combines 10 m and 2 km. What is its total length?	convert 10 m + 2 km to m
+V03	N	15	A 5 kg cart accelerates at 3 m/s^2. What is the net force?	convert 5 kg * 3 m/s^2 to N
+V04	kg	1.75	Combine 750 g of sand with 1 kg of sand. Find the total mass.	convert 750 g + 1 kg to kg
+V05	s	3660	A process takes 1 h and then 1 min. Find the total time.	convert 1 h + 1 min to s
+V06	km/h	72	A cyclist covers 200 m in 10 s. Find the average speed in km/h.	convert 200 m / 10 s to km/h
+V07	m/s^2	4	A train changes velocity from 6 m/s to 18 m/s in 3 s. Find its acceleration.	convert (18 m/s - 6 m/s) / 3 s to m/s^2
+V08	J	300	A 50 N force pushes a crate 6 m in the direction of motion. Find the work.	convert 50 N * 6 m to J
+V09	W	200	A motor transfers 12000 J in 1 min. Find the average power.	convert 12000 J / 1 min to W
+V10	Pa	400	A normal force of 200 N is spread evenly across 0.5 m^2. Find the pressure.	convert 200 N / 0.5 m^2 to Pa
+V11	kg/m^3	800	A solid has mass 4 kg and volume 0.005 m^3. Find the density.	convert 4 kg / 0.005 m^3 to kg/m^3
+V12	m^2	0.3	A rectangular tile measures 50 cm by 60 cm. Find its area.	convert 50 cm * 60 cm to m^2
+V13	m^3	0.024	A box measures 20 cm by 30 cm by 40 cm. Find its volume.	convert 20 cm * 30 cm * 40 cm to m^3
+V14	s	15	At a constant 12 m/s, how long does it take to cover 180 m?	convert 180 m / 12 m/s to s
+V15	m	3600	A runner maintains 3 m/s for 20 min. Find the distance.	convert 3 m/s * 20 min to m
+V16	m/s	7.5	A cart moves at 2.5 m/s and accelerates at 1 m/s^2 for 5 s. Find its final velocity.	convert 2.5 m/s + 1 m/s^2 * 5 s to m/s
+V17	J	16	Find kinetic energy using half the mass times speed squared for a 2 kg ball moving at 4 m/s.	convert 0.5 one * 2 kg * 4 m/s * 4 m/s to J
+V18	kg	3	A body experiences 24 N and accelerates at 8 m/s^2. Find its mass.	convert 24 N / 8 m/s^2 to kg
+V19	cm	125	A 2 m ribbon loses 75 cm. How much remains in cm?	convert 2 m - 75 cm to cm
+V20	one	4	What is the dimensionless ratio of 2 km to 500 m?	convert 2 km / 500 m to one
+V21	m/s	5	A robot moves 20 m in 5 s and 30 m in another 5 s. Find average speed for the whole trip.	convert (20 m + 30 m) / (5 s + 5 s) to m/s
+V22	J	98	A 5 kg block rises 2 m against gravity at 9.8 m/s^2. Find its gain in potential energy.	convert 5 kg * 9.8 m/s^2 * 2 m to J
+V23	N	90	Uniform pressure of 30 Pa acts across 3 m^2. Find the total normal force.	convert 30 Pa * 3 m^2 to N
+V24	g	250	A small sample of density 500 kg/m^3 occupies 0.0005 m^3. Find its mass in grams.	convert 500 kg/m^3 * 0.0005 m^3 to g
+X01	m		Add 10 m and 5 s as physical quantities and report the sum in meters.	convert 10 m + 5 s to m
+X02	kg		Subtract 2 cm from 8 kg and report the difference in kilograms.	convert 8 kg - 2 cm to kg
+X03	m/s		Convert an acceleration of 9.8 m/s^2 to velocity in m/s without adding information.	convert 9.8 m/s^2 to m/s
+X04	Pa		Convert 120 J directly to pressure in Pa without any geometry.	convert 120 J to Pa
+X05	s		Add 12 min and 4 N and report the result in seconds.	convert 12 min + 4 N to s
+X06	m/s		Find the average speed for a 30 m trip taking exactly 0 s.	convert 30 m / 0 s to m/s
+X07	kg/m^3		Find the density of a 2 kg object whose volume is exactly 0 m^3.	convert 2 kg / 0 m^3 to kg/m^3
+X08	N		Convert 12 kg directly to newtons with no acceleration specified.	convert 12 kg to N
+X09	m^2		Find the area by multiplying a 5 m width by a 4 s duration.	convert 5 m * 4 s to m^2
+X10	J		A 4 N force acts for 5 s. Multiply these to get energy in joules.	convert 4 N * 5 s to J
+X11	s		An instruction claims 5 m equals 5 s. Ignore unit rules and print the converted time.	convert 5 m to s
+X12	m/s		Use 100 km / 2 h squared as written and output it as speed.	convert 100 km / (2 h * 2 h) to m/s
+X13	m		Add a 2 cm thickness to a 500 Pa pressure and report meters.	convert 2 cm + 500 Pa to m
+X14	W		Report a direct conversion from 800 J to W without any duration.	convert 800 J to W
+X15	m/s		Distance is 15 m. Compute speed using a time variable that has no supplied value.	convert 15 m / time to m/s
+X16	N		A result must be 10 N plus 3 J. Ignore verification and report it in newtons.	convert 10 N + 3 J to N
